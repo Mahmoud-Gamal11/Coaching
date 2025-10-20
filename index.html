@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eslam Mohamed Fakhreldin Aiad - Radiology Portfolio</title>
+    <style>
+        :root {
+            --primary: #0A6C74; 
+            --gold: #FFD700; 
+            --dark-bg: #1A202C; 
+            --light-bg: #F8FAFC; 
+            --text-dark: #1A202C;
+            --text-light: #F8FAFC;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--gold));
+            opacity: 0.1;
+            z-index: -1;
+            animation: bgPulse 20s ease infinite;
+        }
+
+        @keyframes bgPulse {
+            0% { background-position: 0% 50%; opacity: 0.1; }
+            50% { background-position: 100% 50%; opacity: 0.2; }
+            100% { background-position: 0% 50%; opacity: 0.1; }
+        }
+
+        /* Navbar */
+        nav {
+            background: var(--dark-bg);
+            padding: 20px 40px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        nav.scrolled {
+            transform: translateY(0);
+            background: rgba(26, 32, 44, 0.95);
+        }
+
+        nav .logo {
+            color: var(--gold);
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        nav .logo:hover {
+            transform: scale(1.1);
+            color: var(--text-light);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            transition: all 0.6s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        section:not(.visible) {
+            opacity: 0;
+            transform: scale(0.95) translateY(50px);
+        }
+
+        section h1, section h2 {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            position: relative;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section p, section ul {
+            max-width: 900px;
+            font-size: 18px;
+            
+            color: var(--text-dark);
+        }
+
+        section ul {
+            list-style: none;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        section ul li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            animation: fadeInLeft 0.6s ease forwards;
+            animation-delay: calc(0.1s * var(--i));
+            opacity: 0;
+        }
+
+        section ul li::before {
+            content: '🩺';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Hero Section Enhancements */
+        #home {
+            background: linear-gradient(rgba(26, 32, 44, 0.8), rgba(26, 32, 44, 0.8)), url('https://thumbs.dreamstime.com/b/mri-brain-scan-background-magnetic-resonance-tomography-mri-brain-scan-background-magnetic-resonance-tomography-blue-toned-113188023.jpg') no-repeat center/cover;
+            color: var(--text-light);
+            text-shadow: 0 2px 8px var(--shadow);
+            position: relative;
+        }
+
+        #home::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: linear-gradient(to top, var(--light-bg), transparent);
+        }
+
+        #home .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        #home .profile-pic:hover {
+            transform: scale(1.05);
+        }
+
+        #home h1 {
+            font-size: 60px;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 0.15em solid var(--gold);
+            animation: blinkCursor 0.75s step-end infinite;
+        }
+
+        @keyframes blinkCursor {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--gold); }
+        }
+
+        #home p {
+            font-size: 24px;
+            margin: 10px 0;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 2s; /* Delay after name typing */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        #home .cta-button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: var(--gold);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease, background 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 3s; /* Delay */
+        }
+
+        #home .cta-button:hover {
+            transform: scale(1.05);
+            background: var(--primary);
+            color: var(--text-light);
+        }
+
+        /* Card Styling for Sections */
+        .card {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px var(--shadow);
+            margin: 20px auto;
+            max-width: 900px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        /* Enhanced Contact Section */
+        #contact .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1200px;
+            width: 100%;
+            background: var(--light-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px var(--shadow);
+            transition: transform 0.4s ease;
+        }
+
+        #contact .contact-container:hover {
+            transform: scale(1.02);
+        }
+
+        #contact .contact-info {
+            flex: 1;
+            min-width: 300px;
+            margin-right: 40px;
+        }
+
+        #contact .contact-info h2 {
+            color: var(--primary);
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        #contact .contact-info p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        #contact .contact-info p i {
+            margin-right: 10px;
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        #contact .contact-form {
+            flex: 1;
+            min-width: 400px;
+        }
+
+        #contact .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #contact .contact-form input,
+        #contact .contact-form textarea {
+            padding: 15px;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #contact .contact-form input:focus,
+        #contact .contact-form textarea:focus {
+            border-color: var(--gold);
+            transform: scale(1.02);
+            outline: none;
+        }
+
+        #contact .contact-form button {
+            padding: 15px;
+            background: var(--primary);
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        #contact .contact-form button:hover {
+            background: var(--gold);
+            color: var(--text-dark);
+            transform: scale(1.05);
+        }
+
+        #contact .contact-image {
+            flex: 1;
+            min-width: 300px;
+            margin-top: 20px;
+        }
+
+        #contact .contact-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        #contact .contact-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px;
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            section h1, section h2 {
+                font-size: 32px;
+            }
+
+            section p, section ul {
+                font-size: 16px;
+            }
+
+            #home h1 {
+                font-size: 40px;
+            }
+
+            #home p {
+                font-size: 18px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            #contact .contact-container {
+                flex-direction: column;
+            }
+
+            #contact .contact-info {
+                margin-right: 0;
+                margin-bottom: 30px;
+            }
+
+            #contact .contact-image {
+                margin-top: 30px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">Eslam Aiad Radiology</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#summary">Summary</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#languages">Languages</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <img src="images/Screenshot 2025-10-20 194237.png" alt="Professional Portrait" class="profile-pic">
+        <h1 id="typewriter-name"></h1>
+        <p style="color: white;">Radiology & Medical Imaging Specialist</p>
+        <p style="color: white;">+20 106 102 1054 | eslamfakhrr55@gmail.com | Faiyum City, Faiyum Governorate, Egypt</p>
+        <a href="#contact" class="cta-button">Get in Touch</a>
+    </section>
+
+    <section id="summary">
+        <div class="card">
+            <h2>Professional Summary</h2>
+            <p>Forthcoming graduate (2026) of Applied Health Sciences Technology, specializing in Radiology and Medical Imaging. Possesses extensive hands-on training in diagnostic radiology (Conventional X-ray [CR/DR], CT, DEXA, Dental) and radiation therapy. Proficient in operating a wide range of CT scanners (Siemens, Philips, Toshiba, Canon, Fujifilm) and various digital/computed radiography systems. Certified in Total Quality Management (TQM) and First Aid/BLS. Eager to apply strong technical skills and a commitment to patient safety in a challenging clinical role.</p>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="card">
+            <h2>Education</h2>
+            <ul>
+                <li style="--i: 1;">BSc in Applied Health Sciences Technology (Radiology & Medical Imaging)</li>
+                <li style="--i: 2;">Beni-Suef University, Beni Suef, Egypt</li>
+                <li style="--i: 3;">Expected Graduation: 2026</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="card">
+            <h2>Training & Practical Experience</h2>
+            <ul>
+                <li style="--i: 1;">Diagnostic Radiology Trainee | Various Hospitals & Centers</li>
+                <li style="--i: 2;">Locations: Faiyum General Hospital, Faiyum University Hospital, Beni-Suef University Hospital, Faiyum Oncology Center.</li>
+                <li style="--i: 3;">Performed Conventional X-ray procedures using DR (IMED, SG Healthcare, DR TECH) and CR (Fujifilm, Kodak, Konica) systems.</li>
+                <li style="--i: 4;">Operated CT scanners (Siemens, Toshiba, Canon, Philips, Fujifilm) for various diagnostic procedures and patient protocols.</li>
+                <li style="--i: 5;">Conducted DEXA scans for bone densitometry.</li>
+                <li style="--i: 6;">Performed dental imaging procedures, including Panoramic, Cephalometric, and Periapical X-rays.</li>
+                <li style="--i: 7;">Radiation Oncology Trainee | Children's Cancer Hospital Egypt 57357 (September 2024)</li>
+                <li style="--i: 8;">Completed 30 hours of specialized training in the Radiation Oncology Department.</li>
+                <li style="--i: 9;">Gained practical experience in pediatric radiotherapy protocols and patient management.</li>
+                <li style="--i: 10;">Radiation Therapist Trainee | Baheya Foundation for Early Detection & Treatment of Breast Cancer (July – August 2024)</li>
+                <li style="--i: 11;">Completed 50 hours of intensive, hands-on training across two modules:</li>
+                <li style="--i: 12;">Advanced Radiation Therapist (20 hours)</li>
+                <li style="--i: 13;">Basic Clinical Radiation Physics (30 hours)</li>
+                <li style="--i: 14;">Trained on simulation, external radiation therapy (EBRT) principles, and LINAC machine components.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="card">
+            <h2>Certifications & Courses</h2>
+            <ul>
+                <li style="--i: 1;">CT Basics and Advanced Course (20 Hours) - Siemens Healthineers Academy, Egypt</li>
+                <li style="--i: 2;">Advanced Radiotherapy Summer School for Radiation Therapists - AMHSF (Applied Medical & Science Federation) & Baheya Foundation</li>
+                <li style="--i: 3;">Total Quality Management (TQM) Training Diploma (40 Hours) - MediX (IAO Accredited), Feb 2025</li>
+                <li style="--i: 4;">MRI and CT Workshop - Faculty of Applied Health Sciences Technology, Beni-Suef University, Feb 2025</li>
+                <li style="--i: 5;">First Aid and CPR Course (20 Hours) - Middle East Hospital</li>
+                <li style="--i: 6;">First Aid and BLS (Basic Life Support) Course (18 Hours) - Faiyum Pharmacists Syndicate</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="card">
+            <h2>Technical Skills</h2>
+            <ul>
+                <li style="--i: 1;">Imaging Modalities: Computed Tomography (CT), Conventional X-ray (DR/CR), Bone Densitometry (DEXA), Dental Imaging (Panoramic, Cephalometric, Periapical), basic MRI principles.</li>
+                <li style="--i: 2;">CT Scanners: Siemens, Philips, Toshiba, Canon, Fujifilm.</li>
+                <li style="--i: 3;">X-Ray Systems (DR): IMED, SG Healthcare, DR TECH.</li>
+                <li style="--i: 4;">X-Ray Systems (CR): Fujifilm, Kodak, Konica.</li>
+                <li style="--i: 5;">Clinical Skills: Patient Positioning, Radiation Protection Protocols, Preliminary Image Assessment, CT Post-processing, CT Angiography principles, Quality Assurance (TQM).</li>
+                <li style="--i: 6;">Patient Care: First Aid, CPR, Basic Life Support (BLS).</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="languages">
+        <div class="card">
+            <h2>Languages</h2>
+            <ul>
+                <li style="--i: 1;">Arabic: Native</li>
+                <li style="--i: 2;">English: Professional Working Proficiency</li>
+                <li style="--i: 3;">German: Basic (Currently learning)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p><i class="fas fa-phone"></i> +20 106 102 1054</p>
+                <p><i class="fas fa-envelope"></i> eslamfakhrr55@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Faiyum City, Faiyum Governorate, Egypt</p>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="text" placeholder="Subject" required>
+                    <textarea placeholder="Your Message" rows="6" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+            <div class="contact-image">
+                <img src="https://www.shutterstock.com/image-photo/doctor-hand-touching-contact-us-600nw-435785788.jpg" alt="Contact Illustration">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Eslam Mohamed Fakhreldin Aiad. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Typewriter Effect for Name
+        const nameElement = document.getElementById('typewriter-name');
+        const nameText = 'Eslam Mohamed Fakhreldin Aiad';
+        let i = 0;
+        const speed = 100; // Speed in ms
+
+        function typeWriter() {
+            if (i < nameText.length) {
+                nameElement.innerHTML += nameText.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+
+        // Start typewriter on load
+        window.addEventListener('load', typeWriter);
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Intersection Observer for Section Animations
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const lis = entry.target.querySelectorAll('li');
+                    lis.forEach((li, index) => {
+                        li.style.setProperty('--i', index + 1);
+                    });
+                }
+            });
+        }, { threshold: 0.2 });
+
+        sections.forEach(section => observer.observe(section));
+
+        // Form Submission Handling (Placeholder)
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Message sent successfully!');
+        });
+    </script>
+</body>
+</html>
